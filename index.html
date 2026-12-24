@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생일 축하 트리</title>
-<meta name="description" content="생일 축하 메시지를 적어 크리스마스트리에 걸고, 링크로 보내세요.">
+<meta name="description" content="생일 축하 메시지를 적어 크리스마스트리에 걸어 주세요.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#8A1826">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -70,7 +71,7 @@
 
   <header class="head">
     <h1><span>메리 크리스마스,</span> <span><b id="title-name">MJ</b> 생일 축하해</span></h1>
-    <p id="lead">하고 싶은 말을 적어 트리에 걸어 두세요. 링크를 받은 사람은 장식을 눌러 편지를 읽습니다.</p>
+    <p id="lead">하고 싶은 말을 적어 트리에 걸어 두세요. 걸린 장식을 누르면 편지가 열립니다.</p>
   </header>
 
   <section class="tree" aria-label="편지가 걸린 트리">
@@ -129,14 +130,21 @@
 
       <g id="ornaments"></g>
     </svg>
-    <p id="tree-note" class="tree-note"></p>
+    <div class="tree-note">
+      <p id="tree-note" role="status">편지를 불러오는 중이에요.</p>
+      <p id="pages" class="pages" hidden>
+        <button type="button" id="p-prev">앞 트리</button>
+        <span id="p-pos"></span>
+        <button type="button" id="p-next">다음 트리</button>
+      </p>
+    </div>
   </section>
 
   <section class="write" aria-label="편지 쓰기">
     <form id="form" class="paper" novalidate>
       <p class="line">
-        <label for="to">받는 사람</label>
-        <input id="to" type="text" maxlength="12" autocomplete="off" value="MJ">
+        <span class="k">받는 사람</span>
+        <span class="v" id="to">MJ</span>
       </p>
       <label for="text" class="sr">메시지</label>
       <textarea id="text" rows="6" maxlength="200" placeholder="생일 축하해! 올해도 네 덕분에 많이 웃었어."></textarea>
@@ -149,17 +157,21 @@
         <legend>걸어 둘 장식</legend>
         <div class="shapes" id="shapes"></div>
       </fieldset>
-      <button type="submit" class="hang">트리에 걸기</button>
+      <button type="submit" class="hang" id="hang">트리에 걸기</button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </form>
 
-    <div class="share">
-      <button type="button" id="copy">링크 복사</button>
-      <button type="button" id="send" hidden>다른 앱으로 보내기</button>
-      <p id="share-note">편지는 서버에 저장되지 않고 링크 안에 담깁니다. 편지를 더 걸면 링크도 새로 복사해 주세요.</p>
-      <input id="link" type="text" readonly hidden aria-label="복사할 링크">
+    <div class="move" id="move" hidden>
+      <p id="move-note"></p>
+      <button type="button" id="move-go">이 트리에 옮겨 걸기</button>
     </div>
-    <button type="button" id="reset" class="reset">새 트리로 시작하기</button>
+
+    <div class="share">
+      <button type="button" id="copy">사이트 주소 복사</button>
+      <button type="button" id="send" hidden>다른 앱으로 보내기</button>
+      <p id="share-note">이 주소로 들어오면 누구나 편지를 읽고 쓸 수 있습니다. 내가 쓴 편지는 지금 쓰는 브라우저에서만 뗄 수 있어요.</p>
+      <input id="link" type="text" readonly hidden aria-label="복사할 주소">
+    </div>
   </section>
 </main>
 

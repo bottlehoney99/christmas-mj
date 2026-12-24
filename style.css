@@ -63,22 +63,25 @@ h1 b { font-weight: 400; }
 
 /* 트리 */
 .tree {
+  --more: 0px;
   grid-area: tree; z-index: 2; align-self: end;
   position: sticky; bottom: 0;
   display: grid; justify-items: center;
 }
+/* 트리가 여러 그루면 넘기는 단추 자리만큼 눈을 더 쌓는다 */
+.tree:has(#pages:not([hidden])) { --more: 42px; }
 /* 바닥에 쌓인 눈 */
 .tree::after {
   content: "";
-  position: absolute; bottom: 0; left: -48px; right: -40px; height: 112px;
+  position: absolute; bottom: 0; left: -48px; right: -40px; height: calc(112px + var(--more));
   background: var(--snow);
   border-top-right-radius: 62% 100%;
 }
 #tree {
   display: block;
   width: 100%;
-  height: min(calc(100svh - 52px), 960px);
-  margin-bottom: 30px;
+  height: min(calc(100svh - 52px - var(--more)), 960px);
+  margin-bottom: calc(30px + var(--more));
   overflow: visible;
   position: relative; z-index: 1;
 }
@@ -113,6 +116,9 @@ h1 b { font-weight: 400; }
   position: absolute; bottom: 8px; left: 0; right: 0; z-index: 2;
   text-align: center; font-size: .95rem;
 }
+.pages { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.pages button, dialog button { min-height: 44px; border: 0; background: none; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+.pages button:disabled, dialog button:disabled { opacity: .4; cursor: default; text-decoration: none; }
 
 /* 편지지 */
 .write { grid-area: write; position: relative; z-index: 2; padding: 24px 0 40px; }
@@ -124,8 +130,8 @@ h1 b { font-weight: 400; }
 }
 form.paper { padding: 22px 24px 24px 22px; }
 .line { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--shade); }
-.line label, legend { font-size: .9rem; flex: none; padding: 0; }
-.line input {
+.line label, .k, legend { font-size: .9rem; flex: none; padding: 0; }
+.line input, .v {
   flex: 1; min-width: 0; border: 0; background: none; padding: 6px 0;
   font: 700 1.5rem/1.3 var(--hand);
 }
@@ -153,6 +159,7 @@ fieldset { margin-top: 18px; min-width: 0; }
   font: 400 1.35rem/1.2 var(--display);
 }
 .hang:hover { background: #0E382D; }
+.hang:disabled { opacity: .65; cursor: progress; }
 .hang:active { transform: translateY(1px); }
 .status { min-height: 1.65em; margin-top: 10px; font-size: .95rem; }
 .status.bad { color: var(--red); }
@@ -166,10 +173,12 @@ fieldset { margin-top: 18px; min-width: 0; }
 #send { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .share p { flex-basis: 100%; font-size: .92rem; }
 #link { flex-basis: 100%; width: 100%; padding: 10px; border: 0; background: var(--snow); color: var(--ink); }
-.reset {
-  margin-top: 10px; padding: 8px 0; border: 0; background: none; color: var(--snow);
-  font-size: .92rem; text-decoration: underline; text-underline-offset: 4px;
+.move { margin-top: 20px; padding: 14px 18px 18px; background: var(--gold); color: var(--ink); }
+.move button {
+  margin-top: 10px; padding: 9px 20px; min-height: 44px;
+  border: 0; border-radius: 3px; background: var(--ink); color: var(--snow);
 }
+.move button:disabled { opacity: .6; cursor: progress; }
 
 /* 편지 읽기 */
 dialog.paper {
@@ -189,8 +198,6 @@ dialog[open] { animation: open .28s ease-out; }
 .r-from { margin-top: 12px; text-align: right; font: 700 1.5rem/1.3 var(--hand); }
 .r-move { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
 .r-end { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-dialog button { min-height: 44px; border: 0; background: none; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
-dialog button:disabled { opacity: .4; cursor: default; text-decoration: none; }
 dialog .solid { background: var(--pine); color: var(--snow); padding: 8px 26px; border-radius: 3px; text-decoration: none; }
 dialog .quiet { font-size: .92rem; }
 .noscript { position: relative; z-index: 3; padding: 16px; background: var(--snow); }
@@ -207,14 +214,13 @@ dialog .quiet { font-size: .92rem; }
   .tree { position: relative; padding: 14px 10px 0; }
   #tree { height: auto; max-width: 560px; margin-bottom: 0; }
   /* 휴대폰에서는 눈밭 위에 바로 편지를 쓴다 */
-  .tree::after { left: -12%; right: -12%; height: 92px; border-radius: 50% 50% 0 0 / 62% 62% 0 0; }
+  .tree::after { left: -12%; right: -12%; height: calc(92px + var(--more)); border-radius: 50% 50% 0 0 / 62% 62% 0 0; }
   .tree-note { position: relative; bottom: auto; padding: 4px 0 14px; }
   .write { background: var(--snow); padding: 6px 22px 40px; margin-top: -1px; }
   .write > * { max-width: 520px; margin-left: auto; margin-right: auto; }
   form.paper { border: 0; padding: 0; }
-  .share, .reset { color: var(--ink); }
+  .share { color: var(--ink); }
   .share { padding-top: 18px; border-top: 1px solid var(--shade); }
-  .reset { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
