@@ -2,7 +2,7 @@
   'use strict';
 
   // 생일인 사람 이름. 여기만 고치면 제목과 편지지가 함께 바뀐다.
-  const NAME = 'MJ';
+  const NAME = '민진';
 
   // 편지 보관함(Supabase). 아래 키는 공개용이라 코드에 있어도 된다. 권한은 supabase.sql 참고.
   const API = 'https://bxydptizntolzhaonbgj.supabase.co/rest/v1/';
